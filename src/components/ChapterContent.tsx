@@ -337,9 +337,10 @@ export const ChapterContent: React.FC<ChapterContentProps> = ({ content, highlig
                     value: string;
                     isBold: boolean;
                     isItalic: boolean;
+                    isUnderline: boolean;
                     textAlign: 'left' | 'center' | 'right';
                   }> = [];
-                   
+
                   for (const [cellKey, cellData] of cellEntries) {
                     const colIndex = parseInt(cellKey.split('_')[1]);
                     const cell = cellData as {
@@ -348,27 +349,29 @@ export const ChapterContent: React.FC<ChapterContentProps> = ({ content, highlig
                         align?: 'left' | 'center' | 'right';
                         bold?: boolean;
                         italic?: boolean;
+                        underline?: boolean;
                       };
                       colspan?: number;
                     };
                     const colSpan = cell.colspan || 1;
-                    
+
                     // If this cell falls within an already occupied column range, skip it
                     if (colIndex < occupiedColumns) {
                       continue;
                     }
-                    
+
                     // Update occupied columns if this cell has colspan
                     if (colSpan > 1) {
                       occupiedColumns = colIndex + colSpan;
                     }
-                    
+
                     cellsToRender.push({
                       shouldSkip: false,
                       colSpan: colSpan,
                       value: cell.value,
                       isBold: cell.style?.bold || false,
                       isItalic: cell.style?.italic || false,
+                      isUnderline: cell.style?.underline || false,
                       textAlign: cell.style?.align || 'left'
                     });
                   }
@@ -385,10 +388,12 @@ export const ChapterContent: React.FC<ChapterContentProps> = ({ content, highlig
                               "font-tiro-tamil border border-border",
                               cell.isBold ? "font-bold" : "",
                               cell.isItalic ? "italic" : "",
+                              cell.isUnderline ? "underline" : "",
                             ].join(" ").trim()}
                             style={{
                               textAlign: cell.textAlign,
                               fontSize: `${fontSize}px`,
+                              ...(cell.isUnderline && { textDecorationThickness: '2px' }),
                             } as React.CSSProperties}
                             {...(cell.colSpan > 1 && { colSpan: cell.colSpan })}
                           >

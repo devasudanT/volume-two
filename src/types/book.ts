@@ -81,6 +81,8 @@ export interface TableCell {
   style?: {
     align?: 'left' | 'center' | 'right';
     bold?: boolean;
+    italic?: boolean;
+    underline?: boolean;
   };
   colspan?: number;
 }
