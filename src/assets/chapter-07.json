@@ -1237,6 +1237,10 @@
     "id": "page-237"
   },
   {
+    "type": "image",
+    "src": "https://foodfornewcreature.com/images/vol2-page237.svg"
+  },
+  {
     "type": "page",
     "value": "Page 238",
     "id": "page-238"
@@ -3025,5 +3029,9 @@
     "type": "page",
     "value": "Page 268",
     "id": "page-268"
+  },
+  {
+    "type": "image",
+    "src": "https://foodfornewcreature.com/images/vol2-page268.svg"
   }
 ]

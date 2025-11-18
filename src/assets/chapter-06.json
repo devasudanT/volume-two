@@ -904,6 +904,15 @@
     "id": "page-198"
   },
   {
+    "type": "image",
+    "src": "https://foodfornewcreature.com/images/vol2-page198.svg"
+  },
+  {
+  "type": "page",
+  "value": "Page 199",
+  "id": "page-199"
+},
+  {
     "type": "paragraph",
     "id": "v2-c06-038",
     "content": [
@@ -1474,6 +1483,10 @@
     "type": "page",
     "value": "Page 208",
     "id": "page-208"
+  },
+  {
+    "type": "image",
+    "src": "https://foodfornewcreature.com/images/vol2-page208.svg"
   },
   {
     "type": "page",
