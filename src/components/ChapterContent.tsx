@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookChapter, ContentItem, Hints, Text, Verse, EngPage, Word, Italic, Table } from '@/types/book';
+import { BookChapter, ContentItem, Hints, Text, Verse, EngPage, Word, Italic, Bold, Table } from '@/types/book';
 import { useFontSize } from '@/context/FontSizeContext';
 import {
   Table as UITable,
@@ -233,6 +233,19 @@ export const ChapterContent: React.FC<ChapterContentProps> = ({ content, highlig
                 );
               }
 
+              if (contentPart.type === 'bold') {
+                const value = contentPart.value;
+                return (
+                  <strong
+                    key={key}
+                    className="mx-1"
+                    style={{ fontSize: `${fontSize}px` }}
+                  >
+                    {` ${value} `}
+                  </strong>
+                );
+              }
+
               return null;
             })}
           </p>
@@ -293,6 +306,19 @@ export const ChapterContent: React.FC<ChapterContentProps> = ({ content, highlig
               })}
             </div>
           </div>
+        );
+      case 'bold':
+        return (
+          <p
+            {...elementProps}
+            className={`font-bold text-lg font-tiro-tamil mb-4` + (highlightClass ? ` ${highlightClass}` : '')}
+            style={highlightStyles}
+          >
+            {highlightTerm && item.value.toLowerCase().includes(highlightTerm.toLowerCase())
+              ? <HighlightedText text={item.value} highlight={highlightTerm} />
+              : item.value
+            }
+          </p>
         );
       case 'footer_passage':
         return (

@@ -42,7 +42,7 @@ export interface EngPage {
 
 export interface Paragraph extends ContentBase {
   type: 'paragraph';
-  content: (Text | Verse | EngPage | Italic)[];
+  content: (Text | Verse | EngPage | Italic | Bold)[];
 }
 
 export interface Page extends ContentBase {
@@ -57,6 +57,11 @@ export interface Image extends ContentBase {
 
 export interface Word extends ContentBase {
   type: 'word';
+  value: string;
+}
+
+export interface Bold extends ContentBase {
+  type: 'bold';
   value: string;
 }
 
@@ -92,7 +97,7 @@ export interface Table extends ContentBase {
   data: TableCell[];
 }
 
-export type ContentItem = Chapter | Heading | Hints | Paragraph | Page | Image | Word | Poem | Italic | FooterPassage | Verse | Line | Table;
+export type ContentItem = Chapter | Heading | Hints | Paragraph | Page | Image | Word | Bold | Poem | Italic | FooterPassage | Verse | Line | Table;
 
 export type BookChapter = ContentItem[];
 
